@@ -14,9 +14,14 @@ export default function OrdersPage() {
   const { orders, updateOrderStatus, getOrdersByStatus } = useOrders();
   const [activeTab, setActiveTab] = useState<'all' | 'pending' | 'paid' | 'cancelled'>('all');
 
-  const handleUpdateStatus = (orderId: string, status: 'pending' | 'paid' | 'cancelled') => {
-    updateOrderStatus(orderId, status);
-    toast.success(`Order ${status === 'paid' ? 'marked as paid' : 'cancelled'}`);
+  const handleUpdateStatus = async (orderId: string, status: 'pending' | 'paid' | 'cancelled') => {
+    try {
+      await updateOrderStatus(orderId, status);
+      toast.success(`Order ${status === 'paid' ? 'marked as paid' : 'cancelled'}`);
+    } catch (error) {
+      console.error('Update status error:', error);
+      toast.error('Failed to update order status');
+    }
   };
 
   const displayOrders = activeTab === 'all' ? orders : getOrdersByStatus(activeTab);

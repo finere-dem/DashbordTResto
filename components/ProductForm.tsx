@@ -54,27 +54,32 @@ export function ProductForm({ open, onClose, product, onSave }: ProductFormProps
     }
   }, [product, categories, open]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const productData = {
-      name: formData.name,
-      description: formData.description,
-      price: parseFloat(formData.price),
-      categoryId: formData.categoryId,
-      image: formData.image || 'https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400',
-      stock: parseInt(formData.stock),
-      available: formData.available,
-    };
+    try {
+      const productData = {
+        name: formData.name,
+        description: formData.description,
+        price: parseFloat(formData.price),
+        categoryId: formData.categoryId,
+        image: formData.image || 'https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400',
+        stock: parseInt(formData.stock) || 999, // Valeur par défaut si vide
+        available: formData.available,
+      };
 
-    if (product) {
-      updateProduct(product.id, productData);
-    } else {
-      addProduct(productData);
+      if (product) {
+        await updateProduct(product.id, productData);
+      } else {
+        await addProduct(productData);
+      }
+
+      onSave();
+      onClose();
+    } catch (error) {
+      console.error('Error saving product:', error);
+      // L'erreur sera gérée par le contexte
     }
-
-    onSave();
-    onClose();
   };
 
   return (

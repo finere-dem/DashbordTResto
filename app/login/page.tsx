@@ -21,12 +21,12 @@ export default function LoginPage() {
     setError('');
     setIsLoading(true);
 
-    const success = await login(email, password);
+    const result = await login(email, password);
 
-    if (success) {
+    if (result.success) {
       router.push('/pos');
     } else {
-      setError('Invalid credentials. Try: manager@pos.com / password');
+      setError(result.message || 'Login failed');
     }
 
     setIsLoading(false);

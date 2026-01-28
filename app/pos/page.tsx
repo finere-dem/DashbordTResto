@@ -41,14 +41,19 @@ export default function POSPage() {
     setShowPaymentModal(true);
   };
 
-  const handlePayment = (method: 'cash' | 'card') => {
-    const subtotal = getSubtotal();
-    const tax = getTax(settings.taxRate);
-    const total = getTotal(settings.taxRate);
+  const handlePayment = async (method: 'cash' | 'card') => {
+    try {
+      const subtotal = getSubtotal();
+      const tax = getTax(settings.taxRate);
+      const total = getTotal(settings.taxRate);
 
-    addOrder(items, subtotal, tax, total, method);
-    clearCart();
-    toast.success('Payment completed successfully!');
+      await addOrder(items, subtotal, tax, total, method);
+      clearCart();
+      toast.success('Payment completed successfully!');
+    } catch (error) {
+      console.error('Payment error:', error);
+      toast.error('Failed to process payment. Please try again.');
+    }
   };
 
   return (

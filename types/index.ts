@@ -23,6 +23,8 @@ export interface Product {
   image: string;
   stock: number;
   available: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CartItem {

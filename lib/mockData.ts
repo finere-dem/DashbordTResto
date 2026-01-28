@@ -1,5 +1,8 @@
 import { Category, Product, Order } from '@/types';
 
+// Helper pour générer des timestamps
+const now = new Date().toISOString();
+
 export const initialCategories: Category[] = [
   { id: '1', name: 'Burgers', color: 'bg-orange-500', icon: '🍔' },
   { id: '2', name: 'Pizza', color: 'bg-red-500', icon: '🍕' },
@@ -18,6 +21,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 50,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '2',
@@ -28,6 +33,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/1556688/pexels-photo-1556688.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 45,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '3',
@@ -38,6 +45,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/3738730/pexels-photo-3738730.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 30,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '4',
@@ -48,6 +57,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 25,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '5',
@@ -58,6 +69,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/2762942/pexels-photo-2762942.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 28,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '6',
@@ -68,6 +81,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 20,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '7',
@@ -78,6 +93,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 100,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '8',
@@ -88,6 +105,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/6646482/pexels-photo-6646482.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 80,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '9',
@@ -98,6 +117,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/4518844/pexels-photo-4518844.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 60,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '10',
@@ -108,6 +129,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 200,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '11',
@@ -118,6 +141,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/2842876/pexels-photo-2842876.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 150,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '12',
@@ -128,6 +153,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/1484440/pexels-photo-1484440.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 180,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '13',
@@ -138,6 +165,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 40,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '14',
@@ -148,6 +177,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/1362534/pexels-photo-1362534.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 50,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
   {
     id: '15',
@@ -158,6 +189,8 @@ export const initialProducts: Product[] = [
     image: 'https://images.pexels.com/photos/5175529/pexels-photo-5175529.jpeg?auto=compress&cs=tinysrgb&w=400',
     stock: 35,
     available: true,
+    createdAt: now,
+    updatedAt: now,
   },
 ];
 

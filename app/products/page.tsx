@@ -47,11 +47,16 @@ export default function ProductsPage() {
     setShowForm(true);
   };
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     if (deletingProduct) {
-      deleteProduct(deletingProduct.id);
-      toast.success('Product deleted successfully');
-      setDeletingProduct(null);
+      try {
+        await deleteProduct(deletingProduct.id);
+        toast.success('Product deleted successfully');
+        setDeletingProduct(null);
+      } catch (error) {
+        console.error('Delete error:', error);
+        toast.error('Failed to delete product');
+      }
     }
   };
 
